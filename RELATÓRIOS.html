@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Online</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+header {
+    background: #555;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    display: flex;
+}
+
+.menu {
+    width: 200px;
+    background: #2c2c2c;
+    color: white;
+    height: 100vh;
+    padding: 20px;
+}
+
+.conteudo {
+    flex: 1;
+    padding: 20px;
+    background: #f4f4f4;
+}
+
+input {
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+/* tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #555;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+tr:nth-child(even) {
+    background: #eee;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RELATÓRIOS</h1>
+</header>
+
+<div class="container">
+
+    <div class="menu">
+        <p>📊 Relatórios</p>
+        <p>🌐 Online</p>
+    </div>
+
+    <div class="conteudo">
+
+        <input type="text" id="search" placeholder="Buscar..." onkeyup="filtrar()">
+
+        <div id="output">Carregando...</div>
+
+    </div>
+
+</div>
+
+<script>
+
+// 🔥 SEU LINK (já inserido)
+const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSoqNWFiUVVjxfMrkx41fVwKehSgnTOcpf7kf0uJgkXdxpTJC5fEY93817W-A2mbFkFiiTa1M3Rh81S/pub?gid=0&single=true&output=csv";
+
+fetch(url)
+.then(res => res.text())
+.then(text => {
+
+    const linhas = text.split("\n").map(l => l.split(","));
+
+    let html = "<table><thead><tr>";
+
+    linhas[0].forEach(col => {
+        html += `<th>${col}</th>`;
+    });
+
+    html += "</tr></thead><tbody>";
+
+    for (let i = 1; i < linhas.length; i++) {
+        html += "<tr>";
+        linhas[i].forEach(col => {
+            html += `<td>${col}</td>`;
+        });
+        html += "</tr>";
+    }
+
+    html += "</tbody></table>";
+
+    document.getElementById("output").innerHTML = html;
+
+})
+.catch(err => {
+    document.getElementById("output").innerHTML =
+        "Erro ao carregar dados 😢";
+    console.error(err);
+});
+
+// 🔍 filtro
+function filtrar() {
+    const valor = document.getElementById("search").value.toLowerCase();
+    const linhas = document.querySelectorAll("tbody tr");
+
+    linhas.forEach(l => {
+        l.style.display = l.innerText.toLowerCase().includes(valor) ? "" : "none";
+    });
+}
+
+</script>
+
+</body>
+</html>
